@@ -1,159 +1,145 @@
 """
-Generate Policy Brief PDF for UK Carbon Emissions Analysis
+UK Carbon Emissions - Policy Brief Generator
+Professional one-page format
 """
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image
-from reportlab.lib.units import cm
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, Table, TableStyle
+from reportlab.lib.units import cm, mm
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 import os
 
-# Create PDF
+# A4 page
 doc = SimpleDocTemplate(
     "policy_brief.pdf",
     pagesize=A4,
     rightMargin=2*cm,
     leftMargin=2*cm,
-    topMargin=2*cm,
-    bottomMargin=2*cm
+    topMargin=1.5*cm,
+    bottomMargin=1.5*cm
 )
+
+# Colors
+DARK_BLUE = colors.HexColor('#1a365d')
+ACCENT = colors.HexColor('#2c5282')
+LIGHT_BG = colors.HexColor('#f7fafc')
 
 # Styles
-styles = getSampleStyleSheet()
+title = ParagraphStyle('title', fontSize=22, fontName='Helvetica-Bold', textColor=DARK_BLUE, spaceAfter=2*mm)
+subtitle = ParagraphStyle('subtitle', fontSize=11, fontName='Helvetica', textColor=colors.HexColor('#4a5568'), spaceAfter=8*mm)
+heading = ParagraphStyle('heading', fontSize=12, fontName='Helvetica-Bold', textColor=DARK_BLUE, spaceBefore=6*mm, spaceAfter=3*mm)
+body = ParagraphStyle('body', fontSize=10, fontName='Helvetica', leading=14, spaceAfter=3*mm, textColor=colors.HexColor('#2d3748'))
+finding = ParagraphStyle('finding', fontSize=11, fontName='Helvetica-Bold', textColor=ACCENT, spaceAfter=2*mm)
+small = ParagraphStyle('small', fontSize=9, fontName='Helvetica', textColor=colors.HexColor('#718096'))
+footer = ParagraphStyle('footer', fontSize=8, fontName='Helvetica', textColor=colors.grey, alignment=TA_CENTER)
 
-title_style = ParagraphStyle(
-    'Title2',
-    fontSize=18,
-    fontName='Helvetica-Bold',
-    spaceAfter=6,
-    alignment=TA_CENTER,
-    textColor=colors.HexColor('#1F4E79')
-)
-subtitle_style = ParagraphStyle(
-    'Subtitle2',
-    fontSize=11,
-    fontName='Helvetica',
-    spaceAfter=20,
-    alignment=TA_CENTER,
-    textColor=colors.grey
-)
-section_style = ParagraphStyle(
-    'Section2',
-    fontSize=12,
-    fontName='Helvetica-Bold',
-    spaceBefore=15,
-    spaceAfter=8,
-    textColor=colors.HexColor('#1F4E79')
-)
-body_style = ParagraphStyle(
-    'Body2',
-    fontSize=10,
-    fontName='Helvetica',
-    spaceAfter=8,
-    alignment=TA_JUSTIFY,
-    leading=14
-)
-bullet_style = ParagraphStyle(
-    'Bullet2',
-    fontSize=10,
-    fontName='Helvetica',
-    leftIndent=20,
-    spaceAfter=4,
-    leading=13
-)
-footer_style = ParagraphStyle(
-    'Footer2',
-    fontSize=8,
-    fontName='Helvetica',
-    textColor=colors.grey,
-    alignment=TA_CENTER
-)
-
-# Build content
 content = []
 
-# Title
+# Header
+content.append(Paragraph("UK Local Authority Emissions Analysis", title))
+content.append(Paragraph("Which councils will miss Net Zero 2050?", subtitle))
+
+# Executive Summary Box
+content.append(Paragraph("EXECUTIVE SUMMARY", heading))
 content.append(Paragraph(
-    "UK Local Authority Emissions: Who Is Off Track for 2050?",
-    title_style
-))
-content.append(Paragraph(
-    "Policy Analysis | March 2026 | Sahima Gupta",
-    subtitle_style
+    "Analysis of 19 years of government emissions data (2005-2023) across all 364 UK local authorities reveals that "
+    "<b>one in eight councils are off track</b> for the legally binding Net Zero 2050 target. "
+    "Transport emissions in rural areas represent the primary structural barrier.",
+    body
 ))
 
-# The Question
-content.append(Paragraph("THE QUESTION", section_style))
+# Key Numbers
+content.append(Spacer(1, 4*mm))
+numbers_data = [
+    ['45.8%', '364', '12.6%', '27.4%'],
+    ['emissions reduction\nsince 2005', 'local authorities\nanalysed', 'councils\noff track', 'average transport\nshare']
+]
+numbers_table = Table(numbers_data, colWidths=[3.8*cm]*4)
+numbers_table.setStyle(TableStyle([
+    ('ALIGN', (0,0), (-1,-1), 'CENTER'),
+    ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'),
+    ('FONTSIZE', (0,0), (-1,0), 18),
+    ('TEXTCOLOR', (0,0), (-1,0), ACCENT),
+    ('FONTNAME', (0,1), (-1,1), 'Helvetica'),
+    ('FONTSIZE', (0,1), (-1,1), 8),
+    ('TEXTCOLOR', (0,1), (-1,1), colors.HexColor('#4a5568')),
+    ('BOTTOMPADDING', (0,0), (-1,0), 2),
+    ('TOPPADDING', (0,1), (-1,1), 0),
+]))
+content.append(numbers_table)
+content.append(Spacer(1, 5*mm))
+
+# 2050 Trajectory
+content.append(Paragraph("2050 TRAJECTORY ANALYSIS", heading))
 content.append(Paragraph(
-    "Which UK local authorities are on track for net zero by 2050, which need to accelerate, "
-    "and what is the biggest structural barrier to decarbonisation?",
-    body_style
+    "Linear regression applied to each council's 18-year emissions trend projects their trajectory to 2050:",
+    body
 ))
 
-# Method
-content.append(Paragraph("METHOD", section_style))
-content.append(Paragraph("• 19 years of DESNZ local authority emissions data (2005-2023)", bullet_style))
-content.append(Paragraph("• Linear regression applied to each of 364 local authorities", bullet_style))
-content.append(Paragraph("• Councils classified as On Track / Needs Acceleration / Off Track based on 2050 projected trajectory", bullet_style))
-content.append(Paragraph("• 559,215 data points analyzed across 8 emission sectors", bullet_style))
+# Results table
+trajectory_data = [
+    ['Status', 'Councils', 'Share', 'Interpretation'],
+    ['On Track', '263', '72.3%', 'Will reach net zero at current rate'],
+    ['Needs Acceleration', '55', '15.1%', 'Progress made but pace insufficient'],
+    ['Off Track', '46', '12.6%', 'Significant intervention required'],
+]
+trajectory_table = Table(trajectory_data, colWidths=[3.2*cm, 2*cm, 2*cm, 7*cm])
+trajectory_table.setStyle(TableStyle([
+    ('BACKGROUND', (0,0), (-1,0), DARK_BLUE),
+    ('TEXTCOLOR', (0,0), (-1,0), colors.white),
+    ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'),
+    ('FONTSIZE', (0,0), (-1,-1), 9),
+    ('ALIGN', (1,0), (2,-1), 'CENTER'),
+    ('GRID', (0,0), (-1,-1), 0.5, colors.HexColor('#e2e8f0')),
+    ('BACKGROUND', (0,1), (-1,1), colors.HexColor('#c6f6d5')),
+    ('BACKGROUND', (0,2), (-1,2), colors.HexColor('#fefcbf')),
+    ('BACKGROUND', (0,3), (-1,3), colors.HexColor('#fed7d7')),
+    ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+    ('LEFTPADDING', (0,0), (-1,-1), 6),
+    ('RIGHTPADDING', (0,0), (-1,-1), 6),
+    ('TOPPADDING', (0,0), (-1,-1), 4),
+    ('BOTTOMPADDING', (0,0), (-1,-1), 4),
+]))
+content.append(trajectory_table)
+content.append(Spacer(1, 4*mm))
 
-# Key Findings
-content.append(Paragraph("KEY FINDINGS", section_style))
+# Transport barrier
+content.append(Paragraph("THE TRANSPORT BARRIER", heading))
 content.append(Paragraph(
-    "<b>72.3%</b> of local authorities (263 councils) are <b>on track</b> for net zero at their current rate of reduction.",
-    bullet_style
-))
-content.append(Paragraph(
-    "<b>12.6%</b> (46 councils) are <b>off track</b> and require significant policy intervention.",
-    bullet_style
-))
-content.append(Paragraph(
-    "<b>Transport</b> is the largest structural barrier, averaging 27.4% of total emissions — with rural authorities like Argyll and Bute reaching 55.4%.",
-    bullet_style
-))
-content.append(Paragraph(
-    "The <b>COVID-19 pandemic</b> produced an 8.5% emissions drop in 2020, with only partial rebound by 2023.",
-    bullet_style
-))
-content.append(Paragraph(
-    "Overall UK local authority emissions have fallen <b>45.8%</b> since 2005.",
-    bullet_style
-))
-
-# Add chart if exists
-if os.path.exists('outputs/08_2050_projection.png'):
-    content.append(Spacer(1, 10))
-    img = Image('outputs/08_2050_projection.png', width=12*cm, height=9*cm)
-    content.append(img)
-    content.append(Spacer(1, 5))
-
-# Policy Implications
-content.append(Paragraph("POLICY IMPLICATIONS", section_style))
-content.append(Paragraph(
-    "The concentration of off-track authorities in rural, transport-dependent areas suggests that "
-    "national EV infrastructure investment and public transport improvements are essential for meeting "
-    "the 2050 target. One-size-fits-all policies are unlikely to be effective given the significant "
-    "regional variation in emission profiles.",
-    body_style
-))
-content.append(Paragraph(
-    "The partial rebound from COVID-19 lows indicates that structural changes in work patterns "
-    "(remote work, reduced commuting) offer opportunities for sustained emissions reductions if "
-    "supported by appropriate planning and infrastructure policies.",
-    body_style
+    "Transport accounts for 27% of emissions nationally but reaches <b>55% in rural councils</b> like Argyll and Bute. "
+    "These authorities face structural disadvantages: dispersed populations, limited public transport, and longer travel distances. "
+    "Without targeted EV infrastructure and rural mobility solutions, these councils cannot meet 2050 targets regardless of progress in other sectors.",
+    body
 ))
 
-# Data Source
-content.append(Spacer(1, 20))
+# COVID insight
+content.append(Paragraph("COVID-19 INSIGHT", heading))
 content.append(Paragraph(
-    "Data: UK Local Authority GHG Emissions, DESNZ, GOV.UK (2005-2023)<br/>"
-    "Code: github.com/sahimagupta/uk-carbon-emissions-analysis<br/>"
-    "Contact: gupta.sahima@gmail.com",
-    footer_style
+    "The 8.5% emissions drop in 2020 demonstrates what reduced travel can achieve. However, only partial rebound "
+    "by 2023 suggests hybrid work patterns may offer a lasting structural shift if supported by planning policy.",
+    body
 ))
 
-# Build PDF
+# Recommendations
+content.append(Paragraph("RECOMMENDATIONS", heading))
+recs = [
+    "<b>1. Target the 46 off-track councils</b> with dedicated decarbonisation support and funding",
+    "<b>2. Prioritise rural transport</b> - EV charging networks, demand-responsive transit, active travel infrastructure",  
+    "<b>3. Lock in COVID gains</b> - planning policies that enable continued remote work and reduced commuting",
+    "<b>4. Differentiate policy</b> - one-size-fits-all approaches will fail given regional variation"
+]
+for r in recs:
+    content.append(Paragraph(r, body))
+
+# Footer
+content.append(Spacer(1, 8*mm))
+content.append(Paragraph(
+    "Data: DESNZ, GOV.UK (2005-2023)  |  Analysis: Python, Scikit-learn  |  github.com/sahimagupta/uk-carbon-emissions-analysis",
+    footer
+))
+
+# Build
 doc.build(content)
-print("✅ policy_brief.pdf created successfully!")
+print("Policy brief created: policy_brief.pdf")
