@@ -21,7 +21,7 @@ Using linear regression on 19 years of data for each council:
 - **15.1%** (55 councils) → **Need Acceleration**  
 - **12.6%** (46 councils) → **Off Track**
 
-📄 **[Download Policy Brief (PDF)](policy_brief.pdf)**
+📄 **[Download Policy Brief (PDF)](policy_brief.pdf)** *(coming soon)*
 
 ---
 
@@ -125,7 +125,7 @@ All 8 charts will be generated in the `outputs/` folder.
 ```
 uk-carbon-emissions-analysis/
 ├── analysis.py              # Main analysis script (8 sections)
-├── policy_brief.pdf         # One-page executive summary
+├── policy_brief.pdf         # One-page executive summary (upload separately)
 ├── data/
 │   └── la_emissions.csv     # Download from GOV.UK
 ├── outputs/
