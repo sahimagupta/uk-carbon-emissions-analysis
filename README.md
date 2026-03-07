@@ -2,8 +2,6 @@
 
 **Analysing 19 years of emissions data to identify which councils are on track for Net Zero 2050**
 
-![2050 Projection](outputs/08_2050_projection.png)
-
 ---
 
 ## The Policy Question
@@ -38,6 +36,23 @@ Using linear regression on 19 years of data for each council:
 | COVID-19 dip (2020) | 8.5% |
 | Average transport share | 27.4% |
 | Most transport-dependent | Argyll and Bute (55.4%) |
+
+---
+
+## Research Questions
+
+This analysis addresses seven key questions:
+
+| # | Question | Section |
+|---|----------|---------|
+| 1 | What is the overall trajectory of UK emissions from 2005-2023? | National Trend |
+| 2 | Which sectors contribute most to emissions? | Sector Breakdown |
+| 3 | Which regions have achieved the greatest reductions? | Regional Comparison |
+| 4 | Which local authorities are best and worst performers? | Best & Worst |
+| 5 | How does per capita emissions vary across authorities? | Per Capita |
+| 6 | What was the COVID-19 impact and has it rebounded? | COVID Impact |
+| 7 | Which authorities are most transport-dependent? | Transport |
+| 8 | Which councils will miss Net Zero 2050 targets? | 2050 Trajectory |
 
 ---
 
