@@ -21,7 +21,7 @@ Using linear regression on 19 years of data for each council:
 - **15.1%** (55 councils) → **Need Acceleration**  
 - **12.6%** (46 councils) → **Off Track**
 
-📄 **[Download Policy Brief (PDF)](policy_brief.pdf)** *(coming soon)*
+📄 **[Download Policy Brief (PDF)](policy_brief.pdf)** 
 
 ---
 
