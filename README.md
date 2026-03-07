@@ -69,6 +69,16 @@ Analysis of **559,215 data points** reveals significant insights:
 ### Transport Dependency
 ![Transport Deep Dive](outputs/07_transport_deepdive.png)
 
+### 2050 Net Zero Projection (Linear Regression)
+![2050 Projection](outputs/08_2050_projection.png)
+
+**Key Finding:** Using linear regression on each of the 364 local authorities:
+- **72.3%** (263 councils) are **On Track** for net zero
+- **15.1%** (55 councils) **Need Acceleration**
+- **12.6%** (46 councils) are **Off Track**
+
+📄 **[Policy Brief PDF](policy_brief.pdf)** - One-page executive summary
+
 ---
 
 ## Project Structure
@@ -86,9 +96,13 @@ uk-carbon-emissions-analysis/
 │   ├── 04_best_worst_councils.png # Top/bottom performing LAs
 │   ├── 05_per_capita_scatter.png  # Population vs emissions scatter
 │   ├── 06_covid_rebound.png       # COVID dip and recovery
-│   └── 07_transport_deepdive.png  # Transport dependency analysis
+│   ├── 07_transport_deepdive.png  # Transport dependency analysis
+│   ├── 08_2050_projection.png     # Net Zero trajectory pie chart
+│   └── 2050_projections.csv       # Projection data for all councils
 │
 ├── analysis.py                    # Main Python analysis script
+├── policy_brief.pdf               # One-page policy brief
+├── create_policy_brief.py         # PDF generation script
 ├── README.md                      # Project documentation
 ├── requirements.txt               # Python dependencies
 ├── LICENSE                        # MIT License

@@ -365,6 +365,91 @@ plt.close()
 print("[OK] Chart 7 saved: outputs/07_transport_deepdive.png")
 
 # ============================================================================
+# SECTION 8: 2050 NET ZERO PROJECTION (Linear Regression)
+# ============================================================================
+print("\n" + "="*60)
+print("SECTION 8: 2050 Net Zero Trajectory Projection")
+print("="*60)
+
+from sklearn.linear_model import LinearRegression
+
+results = []
+la_col = 'Local Authority'
+
+for la in df[la_col].unique():
+    la_data = df[df[la_col] == la].groupby('Calendar Year')['Territorial emissions (kt CO2e)'].sum().reset_index()
+    la_data.columns = ['Year', 'Emissions']
+    
+    if len(la_data) < 5:
+        continue
+    
+    X = la_data['Year'].values.reshape(-1, 1)
+    y = la_data['Emissions'].values
+    
+    model = LinearRegression().fit(X, y)
+    projected_2050 = model.predict([[2050]])[0]
+    current = la_data['Emissions'].iloc[-1]
+    
+    if projected_2050 <= 0:
+        status = 'On Track'
+    elif projected_2050 < current * 0.3:
+        status = 'Needs Acceleration'
+    else:
+        status = 'Off Track'
+    
+    results.append({
+        'Local Authority': la,
+        'Current Emissions': round(current, 2),
+        'Projected 2050': round(projected_2050, 2),
+        'Status': status
+    })
+
+proj_df = pd.DataFrame(results)
+status_counts = proj_df['Status'].value_counts()
+
+# Create pie chart
+fig, ax = plt.subplots(figsize=(10, 8))
+colors_pie = ['#1E6B3C', '#F39C12', '#C55A11']
+explode = (0.02, 0.02, 0.05)
+
+wedges, texts, autotexts = ax.pie(
+    status_counts.values,
+    labels=status_counts.index,
+    colors=colors_pie,
+    autopct='%1.1f%%',
+    startangle=90,
+    explode=explode,
+    textprops={'fontsize': 13, 'fontweight': 'bold'}
+)
+
+# Add title
+ax.set_title('UK Local Authorities: 2050 Net Zero Trajectory\nBased on Linear Regression of 2005-2023 Emissions', 
+             fontsize=14, fontweight='bold', pad=20)
+
+# Add legend with counts
+legend_labels = [f'{status}: {count} councils' for status, count in status_counts.items()]
+ax.legend(wedges, legend_labels, loc='lower right', fontsize=11)
+
+plt.tight_layout()
+plt.savefig('outputs/08_2050_projection.png', dpi=150, bbox_inches='tight')
+plt.close()
+
+# Save projection data
+proj_df.to_csv('outputs/2050_projections.csv', index=False)
+
+# Calculate key stats
+off_track_pct = round(status_counts.get('Off Track', 0) / status_counts.sum() * 100, 1)
+on_track_pct = round(status_counts.get('On Track', 0) / status_counts.sum() * 100, 1)
+needs_accel_pct = round(status_counts.get('Needs Acceleration', 0) / status_counts.sum() * 100, 1)
+
+print(f"[OK] Chart 8 saved: outputs/08_2050_projection.png")
+print(f"[OK] Data saved: outputs/2050_projections.csv")
+print(f"\n2050 NET ZERO TRAJECTORY RESULTS:")
+print(f"   - On Track: {on_track_pct}% ({status_counts.get('On Track', 0)} councils)")
+print(f"   - Needs Acceleration: {needs_accel_pct}% ({status_counts.get('Needs Acceleration', 0)} councils)")
+print(f"   - Off Track: {off_track_pct}% ({status_counts.get('Off Track', 0)} councils)")
+
+# ============================================================================
 # SUMMARY STATISTICS
 # ============================================================================
 print("\n" + "="*60)
