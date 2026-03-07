@@ -50,26 +50,31 @@ content.append(Paragraph(
     body
 ))
 
-# Key Numbers
-content.append(Spacer(1, 4*mm))
+# Key Numbers - proper spacing
+content.append(Spacer(1, 6*mm))
 numbers_data = [
     ['45.8%', '364', '12.6%', '27.4%'],
-    ['emissions reduction\nsince 2005', 'local authorities\nanalysed', 'councils\noff track', 'average transport\nshare']
+    ['', '', '', ''],
+    ['emissions reduction', 'local authorities', 'councils', 'average transport'],
+    ['since 2005', 'analysed', 'off track', 'share']
 ]
-numbers_table = Table(numbers_data, colWidths=[3.8*cm]*4)
+numbers_table = Table(numbers_data, colWidths=[4*cm]*4)
 numbers_table.setStyle(TableStyle([
     ('ALIGN', (0,0), (-1,-1), 'CENTER'),
     ('FONTNAME', (0,0), (-1,0), 'Helvetica-Bold'),
-    ('FONTSIZE', (0,0), (-1,0), 18),
+    ('FONTSIZE', (0,0), (-1,0), 20),
     ('TEXTCOLOR', (0,0), (-1,0), ACCENT),
-    ('FONTNAME', (0,1), (-1,1), 'Helvetica'),
-    ('FONTSIZE', (0,1), (-1,1), 8),
-    ('TEXTCOLOR', (0,1), (-1,1), colors.HexColor('#4a5568')),
-    ('BOTTOMPADDING', (0,0), (-1,0), 2),
-    ('TOPPADDING', (0,1), (-1,1), 0),
+    ('FONTNAME', (0,2), (-1,3), 'Helvetica'),
+    ('FONTSIZE', (0,2), (-1,3), 9),
+    ('TEXTCOLOR', (0,2), (-1,3), colors.HexColor('#4a5568')),
+    ('TOPPADDING', (0,0), (-1,0), 8),
+    ('BOTTOMPADDING', (0,0), (-1,0), 4),
+    ('TOPPADDING', (0,2), (-1,2), 0),
+    ('BOTTOMPADDING', (0,2), (-1,2), 0),
+    ('TOPPADDING', (0,3), (-1,3), 0),
 ]))
 content.append(numbers_table)
-content.append(Spacer(1, 5*mm))
+content.append(Spacer(1, 6*mm))
 
 # 2050 Trajectory
 content.append(Paragraph("2050 TRAJECTORY ANALYSIS", heading))
