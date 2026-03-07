@@ -1,83 +1,107 @@
-# UK Local Authority Greenhouse Gas Emissions Analysis (2005-2023)
+# UK Local Authority Greenhouse Gas Emissions Analysis
 
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Data Source](https://img.shields.io/badge/Data-GOV.UK-red.svg)](https://www.gov.uk/government/statistics/uk-local-authority-and-regional-greenhouse-gas-emissions-national-statistics)
-[![Analysis](https://img.shields.io/badge/Analysis-Complete-brightgreen.svg)]()
+**Analysing 19 years of emissions data to identify which councils are on track for Net Zero 2050**
 
-## Overview
-
-This project provides a comprehensive analysis of **19 years of greenhouse gas (GHG) emissions data** across **364 UK local authorities** to assess decarbonisation progress and inform policy decisions for achieving the UK's legally binding **Net Zero 2050** target.
-
-The UK Climate Change Act commits the nation to achieving net zero emissions by 2050. However, progress across local authorities has been highly uneven. This analysis examines which councils are leading decarbonisation efforts, which are lagging behind, and what structural factors—particularly transport dependency—explain the performance gap.
-
-![National Emissions Trend](outputs/01_national_trend.png)
-
----
-
-## Research Questions
-
-This analysis addresses the following research questions:
-
-### Primary Research Questions
-
-| # | Research Question | Section |
-|---|-------------------|---------|
-| RQ1 | What is the overall trajectory of UK local authority GHG emissions from 2005 to 2023, and what percentage reduction has been achieved? | Section 1 |
-| RQ2 | Which sectors (Transport, Domestic, Industry, Commercial, Agriculture, etc.) contribute most to emissions, and how have sectoral contributions changed over time? | Section 2 |
-| RQ3 | Which UK regions have achieved the greatest emissions reductions, and what regional factors correlate with success or failure? | Section 3 |
-| RQ4 | Which individual local authorities are the best and worst performers, and what distinguishes them? | Section 4 |
-
-### Secondary Research Questions
-
-| # | Research Question | Section |
-|---|-------------------|---------|
-| RQ5 | How does per capita emissions vary across local authorities, and is there a relationship between population density and emissions intensity? | Section 5 |
-| RQ6 | What was the magnitude of the COVID-19 emissions dip in 2020, and to what extent have emissions rebounded? | Section 6 |
-| RQ7 | Which local authorities are most dependent on transport emissions, and what are the policy implications? | Section 7 |
-
----
-
-## Key Findings
-
-Analysis of **559,215 data points** reveals significant insights:
-
-| Metric | Finding |
-|--------|---------|
-| **Overall Reduction** | **45.8%** decrease in territorial emissions (2005-2023) |
-| **Local Authorities** | 364 councils analyzed across UK |
-| **Sectors** | 8 major sectors (Agriculture, Commercial, Domestic, Industry, LULUCF, Public Sector, Transport, Waste) |
-| **COVID-19 Impact** | **8.5%** emissions drop in 2020 |
-| **Transport Share** | Average 27.4% of total emissions |
-| **Most Transport-Dependent** | Argyll and Bute (55.4% transport emissions) |
-
-### Sector Breakdown
-![Sector Breakdown](outputs/02_sector_breakdown.png)
-
-### Regional Performance
-![Regional Comparison](outputs/03_regional_comparison.png)
-
-### Best and Worst Performing Councils
-![Best and Worst Councils](outputs/04_best_worst_councils.png)
-
-### Per Capita Analysis
-![Per Capita Emissions](outputs/05_per_capita_scatter.png)
-
-### COVID-19 Impact
-![COVID Impact](outputs/06_covid_rebound.png)
-
-### Transport Dependency
-![Transport Deep Dive](outputs/07_transport_deepdive.png)
-
-### 2050 Net Zero Projection (Linear Regression)
 ![2050 Projection](outputs/08_2050_projection.png)
 
-**Key Finding:** Using linear regression on each of the 364 local authorities:
-- **72.3%** (263 councils) are **On Track** for net zero
-- **15.1%** (55 councils) **Need Acceleration**
-- **12.6%** (46 councils) are **Off Track**
+---
 
-📄 **[Policy Brief PDF](policy_brief.pdf)** - One-page executive summary
+## The Policy Question
+
+The UK's legally binding Net Zero 2050 target requires emissions reductions across every sector and geography. Yet progress across 364 local authorities has been highly uneven. 
+
+**This analysis answers:** Which councils are on track, which need to accelerate, and what is the biggest structural barrier to decarbonisation?
+
+---
+
+## Headline Finding
+
+> **12.6% of UK local authorities are off track for Net Zero** at their current rate of reduction, with transport in rural areas emerging as the biggest structural drag.
+
+Using linear regression on 19 years of data for each council:
+- **72.3%** (263 councils) → **On Track**
+- **15.1%** (55 councils) → **Need Acceleration**  
+- **12.6%** (46 councils) → **Off Track**
+
+📄 **[Download Policy Brief (PDF)](policy_brief.pdf)**
+
+---
+
+## Key Statistics
+
+| Metric | Value |
+|--------|-------|
+| Overall emissions reduction | **45.8%** (2005-2023) |
+| Local authorities analysed | 364 |
+| Data points | 559,215 |
+| Sectors covered | 8 |
+| COVID-19 dip (2020) | 8.5% |
+| Average transport share | 27.4% |
+| Most transport-dependent | Argyll and Bute (55.4%) |
+
+---
+
+## Visualisations
+
+### 1. National Trend
+![National Trend](outputs/01_national_trend.png)
+*UK emissions have fallen 45.8% since 2005*
+
+### 2. Sector Breakdown
+![Sector Breakdown](outputs/02_sector_breakdown.png)
+*Transport and Domestic sectors dominate*
+
+### 3. Regional Comparison
+![Regional Comparison](outputs/03_regional_comparison.png)
+*Significant variation between regions*
+
+### 4. Best & Worst Councils
+![Best Worst Councils](outputs/04_best_worst_councils.png)
+*Top performers vs laggards*
+
+### 5. Per Capita Emissions
+![Per Capita](outputs/05_per_capita_scatter.png)
+*Population vs emissions intensity*
+
+### 6. COVID-19 Impact
+![COVID Impact](outputs/06_covid_rebound.png)
+*The dip and partial rebound*
+
+### 7. Transport Dependency
+![Transport Deep Dive](outputs/07_transport_deepdive.png)
+*Rural authorities most affected*
+
+### 8. 2050 Trajectory
+![2050 Projection](outputs/08_2050_projection.png)
+*Linear regression projections for each council*
+
+---
+
+## Data Source
+
+**UK Local Authority Greenhouse Gas Emissions (2005-2023)**  
+Department for Energy Security and Net Zero (DESNZ)  
+[Download from GOV.UK](https://www.gov.uk/government/statistics/uk-local-authority-and-regional-greenhouse-gas-emissions-national-statistics)
+
+---
+
+## Quick Start
+
+```bash
+# Clone
+git clone https://github.com/sahimagupta/uk-carbon-emissions-analysis.git
+cd uk-carbon-emissions-analysis
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Download data from GOV.UK link above, save as data/la_emissions.csv
+
+# Run analysis
+python analysis.py
+```
+
+All 8 charts will be generated in the `outputs/` folder.
 
 ---
 
@@ -85,174 +109,65 @@ Analysis of **559,215 data points** reveals significant insights:
 
 ```
 uk-carbon-emissions-analysis/
-│
-├── data/                          # Data folder (download separately)
-│   └── la_emissions.csv           # UK LA GHG emissions dataset
-│
-├── outputs/                       # Generated visualizations
-│   ├── 01_national_trend.png      # National emissions trend line
-│   ├── 02_sector_breakdown.png    # Stacked bar by sector
-│   ├── 03_regional_comparison.png # Regional % change comparison
-│   ├── 04_best_worst_councils.png # Top/bottom performing LAs
-│   ├── 05_per_capita_scatter.png  # Population vs emissions scatter
-│   ├── 06_covid_rebound.png       # COVID dip and recovery
-│   ├── 07_transport_deepdive.png  # Transport dependency analysis
-│   ├── 08_2050_projection.png     # Net Zero trajectory pie chart
-│   └── 2050_projections.csv       # Projection data for all councils
-│
-├── analysis.py                    # Main Python analysis script
-├── policy_brief.pdf               # One-page policy brief
-├── create_policy_brief.py         # PDF generation script
-├── README.md                      # Project documentation
-├── requirements.txt               # Python dependencies
-├── LICENSE                        # MIT License
-└── .gitignore                     # Git ignore rules
+├── analysis.py              # Main analysis script (8 sections)
+├── policy_brief.pdf         # One-page executive summary
+├── data/
+│   └── la_emissions.csv     # Download from GOV.UK
+├── outputs/
+│   ├── 01_national_trend.png
+│   ├── 02_sector_breakdown.png
+│   ├── 03_regional_comparison.png
+│   ├── 04_best_worst_councils.png
+│   ├── 05_per_capita_scatter.png
+│   ├── 06_covid_rebound.png
+│   ├── 07_transport_deepdive.png
+│   ├── 08_2050_projection.png
+│   └── 2050_projections.csv
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Data Source
+## Tools Used
 
-| Attribute | Details |
-|-----------|---------|
-| **Dataset** | UK Local Authority Greenhouse Gas Emissions (2005-2023) |
-| **Publisher** | Department for Energy Security and Net Zero (DESNZ) |
-| **Source** | [GOV.UK National Statistics](https://www.gov.uk/government/statistics/uk-local-authority-and-regional-greenhouse-gas-emissions-national-statistics) |
-| **Records** | 559,215 observations |
-| **Coverage** | 364 Local Authorities, 19 Years |
-
-### Key Variables
-
-| Variable | Description |
-|----------|-------------|
-| `Calendar Year` | Year of measurement (2005-2023) |
-| `Local Authority` | Name of local authority |
-| `Region` | UK geographical region |
-| `LA GHG Sector` | Emission sector category |
-| `LA GHG Sub-sector` | Detailed sub-sector classification |
-| `Territorial emissions (kt CO2e)` | Emissions in kilotonnes CO2 equivalent |
-| `Mid-year Population (thousands)` | Population estimate |
-| `Area (km2)` | Geographic area of local authority |
-
----
-
-## Installation & Usage
-
-### Prerequisites
-- Python 3.8 or higher
-- pip package manager
-
-### Quick Start
-
-1. **Clone the repository:**
-```bash
-git clone https://github.com/sahimagupta/uk-carbon-emissions-analysis.git
-cd uk-carbon-emissions-analysis
-```
-
-2. **Install dependencies:**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Download the data:**
-   - Visit [GOV.UK Statistics](https://www.gov.uk/government/statistics/uk-local-authority-and-regional-greenhouse-gas-emissions-national-statistics)
-   - Download the CSV dataset (2005-2023)
-   - Save as `data/la_emissions.csv`
-
-4. **Run the analysis:**
-```bash
-python analysis.py
-```
-
-All visualizations will be generated in the `outputs/` folder.
-
----
-
-## Methodology
-
-### Data Processing
-- Loaded raw CSV data using Pandas
-- Aggregated emissions by year, region, sector, and local authority
-- Calculated percentage changes and per capita metrics
-
-### Visualization Techniques
-- **Line Charts**: Temporal trends with annotations
-- **Stacked Bar Charts**: Sectoral decomposition
-- **Horizontal Bar Charts**: Regional and LA comparisons
-- **Scatter Plots**: Population-emissions relationships
-
-### Statistical Analysis
-- Percentage reduction calculations
-- Year-over-year comparisons
-- COVID-19 impact quantification
-- Transport dependency ratios
-
----
-
-## Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| Python 3.x | Core programming language |
-| Pandas | Data manipulation and analysis |
-| Matplotlib | Static data visualizations |
-| Seaborn | Statistical graphics styling |
-| NumPy | Numerical computations |
+- **Python 3.8+** — Core language
+- **Pandas** — Data manipulation
+- **Matplotlib & Seaborn** — Visualisation
+- **Scikit-learn** — Linear regression for 2050 projections
+- **ReportLab** — PDF generation
 
 ---
 
 ## Policy Implications
 
-The findings highlight several key policy considerations:
+1. **Transport is the barrier** — Rural councils have up to 55% of emissions from transport. EV infrastructure and public transport investment are essential.
 
-1. **Transport Challenge**: Rural and suburban authorities show disproportionately high transport emissions (up to 55%), suggesting targeted EV infrastructure and public transport investments are needed.
+2. **One-size-fits-all won't work** — Regional variation requires differentiated support mechanisms.
 
-2. **Regional Disparities**: Significant variation in decarbonisation progress indicates the need for differentiated support mechanisms for lagging regions.
+3. **COVID showed what's possible** — The 8.5% dip suggests remote work policies could sustain reductions.
 
-3. **COVID Recovery**: The partial rebound from COVID-19 lows suggests structural changes in work patterns may offer opportunities for sustained emissions reductions.
-
-4. **Sectoral Focus**: With 8 distinct sectors contributing differently across authorities, one-size-fits-all policies are unlikely to be effective.
+4. **12.6% need intervention** — 46 councils require targeted policy support to meet 2050 targets.
 
 ---
 
-## Future Work
+## Related Work
 
-- **Section 8**: 2050 Net Zero trajectory projections using linear regression
-- Interactive dashboard using Plotly/Dash
-- Machine learning classification of at-risk authorities
-- Integration with renewable energy generation data
+This Python analysis complements my R dashboard on UK renewable energy generation:  
+[UK Renewable Energy Dashboard](https://github.com/sahimagupta/uk-renewable-energy)
 
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Together, they examine both sides of the UK decarbonisation challenge — emissions reduction and clean energy growth.
 
 ---
 
 ## Author
 
 **Sahima Gupta**  
-MSc Student
-
-[![GitHub](https://img.shields.io/badge/GitHub-sahimagupta-black?logo=github)](https://github.com/sahimagupta)
+[GitHub](https://github.com/sahimagupta) · [Email](mailto:gupta.sahima@gmail.com)
 
 ---
 
-## Acknowledgments
+## License
 
-- UK Department for Energy Security and Net Zero (DESNZ) for publishing open emissions data
-- GOV.UK for maintaining accessible national statistics
-- The open-source Python community for excellent data analysis tools
-
----
-
-## Citation
-
-If you use this analysis in your work, please cite:
-
-```
-Gupta, S. (2026). UK Local Authority Greenhouse Gas Emissions Analysis (2005-2023). 
-GitHub Repository. https://github.com/sahimagupta/uk-carbon-emissions-analysis
-```
+MIT License — see [LICENSE](LICENSE) for details.
